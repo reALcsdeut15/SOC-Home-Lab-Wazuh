@@ -297,3 +297,14 @@ to detect them.
 <img width="660" height="613" alt="unnamed" src="https://github.com/user-attachments/assets/7cfd542b-d682-42d7-879c-5386e7d9680f" />
 
 <img width="1317" height="648" alt="unnamed" src="https://github.com/user-attachments/assets/6f6a6448-c735-4ef4-b37e-572d2b902a7a" />
+
+### 📂 Module 25: Fixing Overlapping Detection Rules
+- **Problem:** Rule 100002 used `<match>`, which searches the entire log. When I ran a command inside of cmd.exe as the parent process, so rule 100002 fired on every command. It also started from rule 60103, which covers all Windows Security events, so it claimed events before rule 100003 could check them.
+- **Fix:**
+  - Changed both rules to start from rule 67027 (process created), so they check the same events side by side.
+  - Replaced `<match>` with `<field>` on `win.eventdata.newProcessName`, so each rule only reads the name of the new program.
+  - Used PCRE2 regex so rule 100002 matches cmd.exe and PowerShell.exe, and rule 100003 matches whoami.exe, ipconfig.exe, net.exe, and net1.exe
+  - Added the program name to each alert description.
+  - Corrected MITRE mappings and moved the Windows rules into their own group.
+- **Result:** Opening a command prompt raised 1 alert rule 100002. Running `whoami`, `ipconfig /all`, and `net user` raised 4 alerts on rule 100003, matching my prediction.
+- **Status:** Complete ✅
