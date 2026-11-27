@@ -308,3 +308,6 @@ to detect them.
   - Corrected MITRE mappings and moved the Windows rules into their own group.
 - **Result:** Opening a command prompt raised 1 alert rule 100002. Running `whoami`, `ipconfig /all`, and `net user` raised 4 alerts on rule 100003, matching my prediction.
 - **Status:** Complete ✅
+
+<img width="1251" height="756" alt="unnamed" src="https://github.com/user-attachments/assets/281126ad-2296-4f61-aebe-b7d8c12fa42a" />
+
