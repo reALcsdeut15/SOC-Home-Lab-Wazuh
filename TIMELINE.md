@@ -52,8 +52,8 @@
 | 22 | Custom rule for discovery commands | ✅ |
 | 23 | Test the discovery rule | ✅ |
 | 24 | Trace a detection gap | ✅ |
-| 25 | Fix overlapping rules 100002 and 100003 | 🔄 |
-| 26 | Measure alert noise | ⬜ |
+| 25 | Fix overlapping rules 100002 and 100003 | ✅ |
+| 26 | Measure alert noise | 🔁 |
 | 27 | Tune noisy rules | ⬜ |
 | 28 | Document the system state: network diagram, IP table, agents, and custom rules | ⬜ |
 | 29 | Review rule IDs and MITRE mappings | ⬜ |
