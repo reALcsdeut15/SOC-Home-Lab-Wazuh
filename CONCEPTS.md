@@ -228,3 +228,12 @@ My answer:
 **Q: Tell me about a time you troubleshot a problem. What did you find, and how did you fix it?**
 
 My answer:
+
+### Module 25: Fixing Overlapping Detection Rules
+**Q: What's the difference between `<match>`and `<field>` in Wazuh rule?**
+
+My answer:
+
+**Q: Why should you predict the results before testing a detection rule?**
+
+My answer:
